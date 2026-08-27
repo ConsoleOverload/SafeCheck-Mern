@@ -38,32 +38,39 @@ export default function Register() {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 py-12">
-      <Card>
-        <CardHeader className="text-center">
-          <div className="mx-auto bg-blue-600/10 p-3 w-fit rounded-full border border-blue-500/20 mb-3 text-blue-500">
-            <UserPlus size={28} />
+    <div className="max-w-[440px] mx-auto px-4 py-16 relative bg-grid-pattern min-h-[85vh] flex items-center justify-center">
+      {/* Background soft glow orbs */}
+      <div className="absolute top-[10%] left-[-20%] w-[300px] h-[300px] bg-blue-600/5 rounded-full blur-[80px] pointer-events-none -z-10" />
+      <div className="absolute bottom-[10%] right-[-20%] w-[250px] h-[250px] bg-purple-600/5 rounded-full blur-[70px] pointer-events-none -z-10" />
+
+      <Card className="border border-border/50 shadow-2xl relative w-full overflow-hidden">
+        {/* Top visual glow bar */}
+        <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-blue-500 via-indigo-400 to-purple-500" />
+        
+        <CardHeader className="text-center pb-2">
+          <div className="mx-auto bg-blue-600/10 p-2.5 w-fit rounded-2xl border border-blue-500/25 mb-4 text-blue-500 shadow-sm">
+            <UserPlus size={22} className="animate-pulse" />
           </div>
-          <CardTitle className="text-2xl font-bold">Create Account</CardTitle>
-          <CardDescription>Join SafeCheck to secure student journeys</CardDescription>
+          <CardTitle className="text-xl font-extrabold text-white tracking-tight">Create Account</CardTitle>
+          <CardDescription className="text-xs text-slate-400 font-semibold uppercase tracking-wider mt-2">Get started with SafeCheck</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="mt-4">
           {error && (
-            <div className="bg-red-500/10 border border-red-500/25 text-red-400 text-xs p-3 rounded-lg mb-4">
+            <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-xs py-3 px-4 rounded-xl mb-5 font-semibold">
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Account Role Selector */}
-            <div className="grid grid-cols-2 gap-3 mb-2">
+            <div className="grid grid-cols-2 gap-3 mb-4">
               <button
                 type="button"
                 onClick={() => setRole('student')}
-                className={`py-3 px-4 text-xs font-semibold rounded-lg border text-center transition-all ${
+                className={`py-3 px-4 text-[10px] font-bold uppercase tracking-widest rounded-xl border text-center transition-all duration-200 ${
                   role === 'student'
-                    ? 'border-blue-500 bg-blue-500/10 text-blue-400'
-                    : 'border-slate-800 bg-slate-950/20 text-slate-400 hover:border-slate-700'
+                    ? 'border-blue-500 bg-blue-500/10 text-blue-400 font-extrabold'
+                    : 'border-border/60 bg-white/[0.01] text-slate-400 hover:border-slate-700 font-semibold'
                 }`}
               >
                 🎓 Student
@@ -71,23 +78,23 @@ export default function Register() {
               <button
                 type="button"
                 onClick={() => setRole('trusted_contact')}
-                className={`py-3 px-4 text-xs font-semibold rounded-lg border text-center transition-all ${
+                className={`py-3 px-4 text-[10px] font-bold uppercase tracking-widest rounded-xl border text-center transition-all duration-200 ${
                   role === 'trusted_contact'
-                    ? 'border-blue-500 bg-blue-500/10 text-blue-400'
-                    : 'border-slate-800 bg-slate-950/20 text-slate-400 hover:border-slate-700'
+                    ? 'border-blue-500 bg-blue-500/10 text-blue-400 font-extrabold'
+                    : 'border-border/60 bg-white/[0.01] text-slate-400 hover:border-slate-700 font-semibold'
                 }`}
               >
-                🛡️ Trusted Contact
+                🛡️ Guardian
               </button>
             </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+            <div className="space-y-1.5">
+              <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest pl-1">
                 Full Name
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
-                  <User size={16} />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                  <User size={14} />
                 </div>
                 <input
                   type="text"
@@ -95,18 +102,18 @@ export default function Register() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Alex Smith"
-                  className="block w-full pl-10 pr-3 py-2 bg-slate-950/60 border border-slate-800 rounded-lg text-sm text-slate-100 placeholder-slate-550 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                  className="block w-full pl-10 pr-4 py-3 bg-white/[0.02] border border-border/60 rounded-xl text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-blue-500/80 focus:ring-1 focus:ring-blue-500/30 transition-all font-medium"
                 />
               </div>
             </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+            <div className="space-y-1.5">
+              <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest pl-1">
                 Email Address
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
-                  <Mail size={16} />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                  <Mail size={14} />
                 </div>
                 <input
                   type="email"
@@ -114,18 +121,18 @@ export default function Register() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="alex.smith@university.edu"
-                  className="block w-full pl-10 pr-3 py-2 bg-slate-950/60 border border-slate-800 rounded-lg text-sm text-slate-100 placeholder-slate-550 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                  className="block w-full pl-10 pr-4 py-3 bg-white/[0.02] border border-border/60 rounded-xl text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-blue-500/80 focus:ring-1 focus:ring-blue-500/30 transition-all font-medium"
                 />
               </div>
             </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+            <div className="space-y-1.5">
+              <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest pl-1">
                 Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
-                  <Lock size={16} />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                  <Lock size={14} />
                 </div>
                 <input
                   type="password"
@@ -133,19 +140,19 @@ export default function Register() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="block w-full pl-10 pr-3 py-2 bg-slate-950/60 border border-slate-800 rounded-lg text-sm text-slate-100 placeholder-slate-550 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                  className="block w-full pl-10 pr-4 py-3 bg-white/[0.02] border border-border/60 rounded-xl text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-blue-500/80 focus:ring-1 focus:ring-blue-500/30 transition-all font-medium"
                 />
               </div>
             </div>
 
-            <Button type="submit" className="w-full mt-4 font-semibold" isLoading={isLoading}>
+            <Button type="submit" className="w-full mt-6 py-3 text-xs uppercase tracking-wider font-bold" isLoading={isLoading}>
               Register Account
             </Button>
           </form>
 
-          <p className="text-center text-xs text-slate-450 mt-6">
+          <p className="text-center text-xs text-slate-450 mt-8 font-medium">
             Already have an account?{' '}
-            <Link to="/login" className="text-blue-450 hover:underline">
+            <Link to="/login" className="text-blue-400 hover:text-blue-300 font-semibold hover:underline">
               Sign in
             </Link>
           </p>

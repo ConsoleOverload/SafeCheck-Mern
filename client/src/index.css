@@ -4,57 +4,65 @@
 
 @layer base {
   :root {
-    --background: 222 47% 11%;     /* Rich deep slate blue/black */
-    --foreground: 213 31% 91%;     /* Cool white */
+    --background: 240 10% 4%;       /* Premium Obsidian Slate/Black */
+    --foreground: 0 0% 98%;         /* Clean white */
     
-    --card: 222 47% 14%;           /* Dark surface card */
-    --card-foreground: 213 31% 95%;
+    --card: 240 10% 6%;             /* Matte Obsidian Card surface */
+    --card-foreground: 240 5% 96%;
     
-    --popover: 222 47% 12%;
-    --popover-foreground: 213 31% 95%;
+    --popover: 240 10% 5%;
+    --popover-foreground: 240 5% 96%;
     
-    --primary: 217.2 91.2% 59.8%;   /* Vibrant indigo/blue */
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 217.2 91.2% 59.8%;   /* Royal Electric Blue */
+    --primary-foreground: 0 0% 100%;
     
-    --secondary: 222 47% 20%;      /* Slate midtone */
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 240 5% 15%;        /* Clean charcoal outline */
+    --secondary-foreground: 0 0% 98%;
     
-    --muted: 223 47% 18%;          /* Cool muted slate */
-    --muted-foreground: 215.4 16.3% 70%;
+    --muted: 240 5% 12%;            /* Slate dark accent */
+    --muted-foreground: 240 5% 65%;
     
-    --accent: 216 34% 17%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 240 5% 15%;
+    --accent-foreground: 0 0% 98%;
     
-    --destructive: 0 84% 60%;      /* Crimson red */
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 359 80% 56%;     /* Apple Crimson Red */
+    --destructive-foreground: 0 0% 100%;
 
     --warning: 38 92% 50%;         /* Warm Amber/Gold */
-    --warning-foreground: 48 96% 12%;
+    --warning-foreground: 240 10% 4%;
 
-    --success: 142 70% 45%;        /* Calm Emerald Green */
-    --success-foreground: 144 96% 10%;
+    --success: 142 70% 45%;        /* Apple Emerald Green */
+    --success-foreground: 0 0% 100%;
     
-    --border: 222 47% 18%;
-    --input: 222 47% 18%;
-    --ring: 213 27% 84%;
+    --border: 240 6% 12%;           /* Thin modern border line */
+    --input: 240 6% 12%;
+    --ring: 217.2 91.2% 59.8%;
     
-    --radius: 0.75rem;
+    --radius: 1rem;
   }
 }
 
 @layer base {
   * {
     @apply border-border;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
   body {
-    @apply bg-[hsl(var(--background))] text-[hsl(var(--foreground))] antialiased font-sans selection:bg-primary selection:text-primary-foreground;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    @apply bg-background text-foreground antialiased selection:bg-primary/25 selection:text-white;
+    background-color: hsl(var(--background));
+    overflow-x: hidden;
   }
 }
 
 /* Custom scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
   background: hsl(var(--background));
@@ -67,37 +75,76 @@
   background: hsl(var(--secondary));
 }
 
-/* Custom styling systems */
+/* UI Accent Systems */
 .glassmorphism {
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(15, 15, 18, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
 }
 
+.glassmorphism-card {
+  background: linear-gradient(135deg, rgba(20, 20, 25, 0.7) 0%, rgba(10, 10, 12, 0.8) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+.bg-grid-pattern {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+}
+
+.glow-overlay-blue {
+  background: radial-gradient(circle at 50% -20%, rgba(37, 99, 235, 0.12), transparent 70%);
+}
+
+.glow-overlay-amber {
+  background: radial-gradient(circle at 50% -20%, rgba(245, 158, 11, 0.1), transparent 70%);
+}
+
+.glow-overlay-red {
+  background: radial-gradient(circle at 50% -20%, rgba(239, 68, 68, 0.12), transparent 70%);
+}
+
+/* Subtle Pulsing Warning Glow (Grace Period) */
 .pulsing-glow-warning {
-  box-shadow: 0 0 15px rgba(245, 158, 11, 0.35);
-  animation: pulse-warning 2s infinite alternate;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.12);
+  animation: pulse-warning 3s infinite alternate;
 }
 
+/* SOS Pulsing Alarm Glow */
 .pulsing-glow-danger {
-  box-shadow: 0 0 15px rgba(239, 68, 68, 0.45);
+  box-shadow: 0 0 25px rgba(239, 68, 68, 0.2);
   animation: pulse-danger 2s infinite alternate;
 }
 
 @keyframes pulse-warning {
   0% {
-    box-shadow: 0 0 15px rgba(245, 158, 11, 0.25);
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.08), inset 0 0 10px rgba(245, 158, 11, 0.02);
   }
   100% {
-    box-shadow: 0 0 25px rgba(245, 158, 11, 0.55);
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.18), inset 0 0 15px rgba(245, 158, 11, 0.05);
   }
 }
 
 @keyframes pulse-danger {
   0% {
-    box-shadow: 0 0 15px rgba(239, 68, 68, 0.35);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.15), inset 0 0 15px rgba(239, 68, 68, 0.05);
   }
   100% {
-    box-shadow: 0 0 30px rgba(239, 68, 68, 0.75);
+    box-shadow: 0 0 40px rgba(239, 68, 68, 0.35), inset 0 0 20px rgba(239, 68, 68, 0.1);
   }
+}
+
+/* Apple-style gradient text utility */
+.apple-gradient-text {
+  @apply bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent;
+}
+
+.apple-blue-text {
+  @apply bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent;
 }

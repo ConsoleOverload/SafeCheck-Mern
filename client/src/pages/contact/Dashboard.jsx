@@ -76,65 +76,65 @@ export default function ContactDashboard() {
       </div>
     );
   }
-
-  return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
+  return(
+    <div className="max-w-6xl mx-auto px-4 py-10 space-y-10 relative bg-grid-pattern min-h-[85vh]">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between pb-6 border-b border-white/5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-100">Guardian Safety Center</h1>
-          <p className="text-sm text-slate-400 mt-1">Real-time safety tracking feed for shared journeys.</p>
+          <h1 className="text-2xl sm:text-3.5xl font-extrabold text-white tracking-tight">Guardian Safety Center</h1>
+          <p className="text-xs text-slate-400 font-semibold uppercase tracking-wider mt-1.5 font-sans">Real-time safety tracking feed for shared journeys.</p>
         </div>
-        <Button variant="outline" size="sm" onClick={fetchDashboardData} className="border-slate-800">
-          <RefreshCw size={14} className="mr-1" />
+        <Button variant="outline" size="sm" onClick={fetchDashboardData} className="border-white/10 hover:bg-white/5 py-2.5">
+          <RefreshCw size={13} className="mr-1.5 animate-spin-slow" />
           Refresh Feed
         </Button>
       </div>
 
       {error && (
-        <div className="bg-red-500/10 border border-red-500/25 text-red-400 text-sm p-4 rounded-lg">
+        <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-xs py-3.5 px-4 rounded-xl font-semibold">
           {error}
         </div>
       )}
 
-      {/* Safety Disclaimer */}
-      <div className="bg-slate-900/40 border border-slate-850 p-4 rounded-xl text-xs text-slate-450 leading-relaxed">
-        🚨 <strong>Demonstration Warning:</strong> SafeCheck simulates safety check failures and emergency email warning messages.
-        It does not make real calls to law enforcement, campus police, or paramedic dispatch.
+      {/* Safety Disclaimer (Apple Alert Style) */}
+      <div className="border border-white/5 bg-white/[0.01] p-4 rounded-xl text-[10px] text-slate-450 leading-relaxed font-semibold uppercase tracking-wider flex items-center gap-3">
+        <ShieldAlert size={14} className="text-blue-500 shrink-0" />
+        <span>SafeCheck simulates emergency failsafe alerts. It does not replace real life emergency services (e.g. 911 / 999).</span>
       </div>
 
       {/* Active Alerts Panel */}
       {data.activeAlerts.length > 0 && (
         <div className="space-y-4">
-          <h2 className="text-lg font-bold text-red-400 flex items-center gap-2">
-            <BellRing size={20} className="animate-pulse" />
+          <h2 className="text-sm font-bold uppercase tracking-wider text-red-400 flex items-center gap-2">
+            <BellRing size={16} className="animate-pulse" />
             Unresolved Safety Alerts
           </h2>
           <div className="space-y-4">
             {data.activeAlerts.map((alert) => (
-              <Card key={alert._id} className="border-red-550/40 bg-red-950/5 relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-2 h-full bg-red-600" />
-                <CardContent className="pt-5 pl-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                  <div className="space-y-1">
-                    <span className="bg-red-500/15 border border-red-500/25 text-red-400 text-xxs px-2 py-0.5 rounded font-semibold uppercase tracking-wider">
+              <Card key={alert._id} className="border-red-500/30 bg-gradient-to-r from-red-500/5 via-red-500/[0.01] to-transparent relative overflow-hidden p-5 md:p-6 pulsing-glow-danger">
+                {/* Visual indicator bar */}
+                <div className="absolute top-0 left-0 w-full h-[2px] bg-red-550" />
+                <CardContent className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                  <div className="space-y-2">
+                    <span className="bg-red-500/10 border border-red-500/25 text-red-400 text-[9px] px-2.5 py-0.5 rounded-lg font-extrabold uppercase tracking-widest">
                       {alert.type} ALERT
                     </span>
-                    <h3 className="text-base font-bold text-slate-150 mt-1">
+                    <h3 className="text-sm font-bold text-slate-205">
                       {alert.recipientName}, SafeCheck alert triggered for {alert.journey.user.name}
                     </h3>
-                    <p className="text-xs text-slate-350">{alert.message}</p>
-                    <span className="text-xxs text-slate-500 font-mono block pt-1">
-                      Alert sent at {new Date(alert.createdAt).toLocaleString()}
+                    <p className="text-xs text-slate-400 leading-relaxed font-medium">{alert.message}</p>
+                    <span className="text-[10px] text-slate-500 font-mono block pt-1">
+                      Alert sent: {new Date(alert.createdAt).toLocaleString()}
                     </span>
                   </div>
                   <Button
                     variant="danger"
                     size="sm"
-                    className="shrink-0 font-bold"
+                    className="shrink-0 font-bold text-xs uppercase tracking-wider py-2 px-4.5 rounded-xl shadow-lg shadow-red-500/15"
                     onClick={() => handleAcknowledgeAlert(alert._id)}
                     isLoading={actionLoading}
                   >
-                    <Check size={16} />
+                    <Check size={14} />
                     Acknowledge Alert
                   </Button>
                 </CardContent>
@@ -146,54 +146,55 @@ export default function ContactDashboard() {
 
       {/* Active Shared Journeys */}
       <div className="space-y-4">
-        <h2 className="text-lg font-bold text-slate-100">Live Journeys Shared with You</h2>
+        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-300">Live Journeys Shared with You</h2>
         {data.activeJourneys.length === 0 ? (
-          <Card className="text-center py-10">
-            <CardDescription>No active student journeys are currently being shared with you.</CardDescription>
+          <Card className="text-center py-12 border border-white/5 bg-gradient-to-b from-white/5 to-transparent">
+            <CardDescription className="text-xs text-slate-450 leading-relaxed font-semibold">No active student journeys are currently being shared with you.</CardDescription>
           </Card>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {data.activeJourneys.map((journey) => (
               <Card
                 key={journey._id}
-                className={`relative overflow-hidden border-2 ${
-                  journey.status === 'grace_period' ? 'border-amber-500/40 bg-amber-500/5' :
-                  journey.status === 'sos' ? 'border-red-500/40 bg-red-500/5 pulsing-glow-danger' : 'border-blue-500/20'
+                className={`relative overflow-hidden border-2 p-5 md:p-6 transition-all duration-300 ${
+                  journey.status === 'grace_period' ? 'border-amber-500/30 bg-gradient-to-r from-amber-500/5 to-transparent pulsing-glow-warning' :
+                  journey.status === 'sos' ? 'border-red-500/30 bg-gradient-to-r from-red-500/5 to-transparent pulsing-glow-danger' : 'border-blue-500/20 bg-gradient-to-r from-blue-600/5 to-transparent'
                 }`}
               >
+                {/* Visual accent top bar */}
                 <div
-                  className="absolute top-0 left-0 w-2.5 h-full"
+                  className="absolute top-0 left-0 w-full h-[2px]"
                   style={{
                     backgroundColor: journey.status === 'grace_period' ? '#f59e0b' :
                                     journey.status === 'sos' ? '#ef4444' : '#10b981'
                   }}
                 />
-                <CardHeader className="pl-8 flex flex-row items-center justify-between border-b border-slate-850 pb-3">
+                <CardHeader className="flex flex-row items-center justify-between border-b border-white/5 pb-3">
                   <div>
                     <h3 className="font-bold text-slate-200 text-sm sm:text-base">Student: {journey.user.name}</h3>
-                    <span className={`inline-block px-2.5 py-0.5 rounded text-xxs font-semibold mt-1.5 ${getStatusColor(journey.status)}`}>
+                    <span className={`inline-block px-2.5 py-0.5 rounded-lg text-[9px] uppercase tracking-wider font-extrabold mt-1.5 ${getStatusColor(journey.status)}`}>
                       {getStatusLabel(journey.status)}
                     </span>
                   </div>
-                  <span className="text-slate-500 font-mono text-xxs">
-                    Duration: {journey.expectedDuration} mins
+                  <span className="text-slate-500 font-mono text-[10px]">
+                    ETA: {journey.expectedDuration} Mins
                   </span>
                 </CardHeader>
-                <CardContent className="pl-8 pt-5 space-y-4">
-                  <div className="space-y-2 text-xs sm:text-sm">
-                    <div className="flex items-center gap-2 text-slate-300">
-                      <Navigation size={16} className="text-slate-450 shrink-0" />
+                <CardContent className="pt-4 space-y-4">
+                  <div className="space-y-2 text-xs">
+                    <div className="flex items-center gap-2.5 text-slate-350">
+                      <Navigation size={14} className="text-slate-500 shrink-0" />
                       <span>Route: <strong>{journey.startLocation} ➔ {journey.destination}</strong></span>
                     </div>
-                    <div className="flex items-center gap-2 text-slate-300">
-                      <Clock size={16} className="text-slate-455 shrink-0" />
+                    <div className="flex items-center gap-2.5 text-slate-350">
+                      <Clock size={14} className="text-slate-500 shrink-0" />
                       <span>Expected Arrival: <strong>{new Date(journey.expectedArrivalAt).toLocaleTimeString()}</strong></span>
                     </div>
                   </div>
 
-                  <div className="bg-slate-950/45 p-3 rounded-lg border border-slate-850 text-xs flex justify-between items-center">
-                    <span className="text-slate-400">Last Report:</span>
-                    <strong className="text-blue-400">{journey.lastStatus}</strong>
+                  <div className="bg-white/[0.01] p-3 rounded-lg border border-white/5 text-xs flex justify-between items-center">
+                    <span className="text-slate-500">Last Report checkpoint:</span>
+                    <strong className="text-blue-400 uppercase tracking-wide">{journey.lastStatus}</strong>
                   </div>
                 </CardContent>
               </Card>
@@ -204,43 +205,43 @@ export default function ContactDashboard() {
 
       {/* Historical Shared Journeys */}
       <div className="space-y-4">
-        <h2 className="text-lg font-bold text-slate-100 flex items-center gap-2">
-          <History size={18} className="text-slate-405" />
+        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+          <History size={15} className="text-slate-400" />
           Journey History
         </h2>
-        <Card className="overflow-hidden">
+        <Card className="overflow-hidden border border-white/5 p-0 bg-transparent">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm">
+            <table className="w-full text-left text-xs font-medium">
               <thead>
-                <tr className="border-b border-slate-850 text-slate-455 uppercase text-xxs font-semibold">
-                  <th className="py-3 px-4">Student</th>
-                  <th className="py-3 px-4">Route</th>
-                  <th className="py-3 px-4">Arrival time</th>
-                  <th className="py-3 px-4 text-right">Result</th>
+                <tr className="border-b border-white/5 bg-white/[0.01] text-slate-500 uppercase text-[9px] tracking-widest font-extrabold">
+                  <th className="py-4.5 px-6">Student</th>
+                  <th className="py-4.5 px-6">Route</th>
+                  <th className="py-4.5 px-6">Arrival time</th>
+                  <th className="py-4.5 px-6 text-right">Result</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-850/80">
+              <tbody className="divide-y divide-white/5">
                 {data.history.length === 0 ? (
                   <tr>
-                    <td colSpan="4" className="text-center py-6 text-slate-500 text-xs">
+                    <td colSpan="4" className="text-center py-10 text-slate-550 text-xs font-semibold">
                       No past journeys logged.
                     </td>
                   </tr>
                 ) : (
                   data.history.map((jny) => (
-                    <tr key={jny._id} className="text-slate-305 hover:bg-slate-900/10">
-                      <td className="py-3 px-4 font-semibold text-slate-205">
+                    <tr key={jny._id} className="text-slate-300 hover:bg-white/[0.01] transition-all">
+                      <td className="py-4 px-6 font-bold text-slate-200">
                         {jny.user.name}
                       </td>
-                      <td className="py-3 px-4 text-slate-300">
+                      <td className="py-4 px-6 text-slate-300 text-xs font-semibold">
                         {jny.startLocation} ➔ {jny.destination}
                       </td>
-                      <td className="py-3 px-4 text-slate-400">
+                      <td className="py-4 px-6 text-slate-400">
                         {jny.completedAt ? new Date(jny.completedAt).toLocaleString() : 'Cancelled'}
                       </td>
-                      <td className="py-3 px-4 text-right">
-                        <span className={`px-2 py-0.5 rounded text-xxs font-semibold ${getStatusColor(jny.status)}`}>
-                          {jny.status === 'completed' ? '✓ Safe' : jny.status}
+                      <td className="py-4 px-6 text-right">
+                        <span className={`px-2.5 py-0.5 rounded-lg text-[9px] uppercase tracking-wider font-extrabold ${getStatusColor(jny.status)}`}>
+                          {jny.status === 'completed' ? 'Safe' : jny.status}
                         </span>
                       </td>
                     </tr>

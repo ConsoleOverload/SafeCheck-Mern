@@ -65,103 +65,105 @@ export default function StudentDashboard() {
       </div>
     );
   }
-
-  return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
+  return(
+    <div className="max-w-6xl mx-auto px-4 py-10 space-y-10 relative bg-grid-pattern min-h-[85vh]">
       {/* Welcome & Quick Action Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-6 border-b border-white/5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-100">Student Protection Hub</h1>
-          <p className="text-sm text-slate-400 mt-1">Configure your safety check-ins and travel maps.</p>
+          <h1 className="text-2xl sm:text-3.5xl font-extrabold text-white tracking-tight">Student Protection Hub</h1>
+          <p className="text-xs text-slate-400 font-semibold uppercase tracking-wider mt-1.5">Configure your safety check-ins and travel maps.</p>
         </div>
         <div className="flex gap-3 w-full sm:w-auto">
-          <Button variant="outline" size="sm" onClick={() => navigate('/student/contacts')} className="flex-1 sm:flex-none border-slate-800">
-            <Users size={16} />
+          <Button variant="outline" size="sm" onClick={() => navigate('/student/contacts')} className="flex-1 sm:flex-none border-white/10 hover:bg-white/5 py-2.5">
+            <Users size={14} />
             Manage Contacts
           </Button>
-          <Button variant="primary" size="sm" onClick={() => navigate('/student/journey/new')} className="flex-1 sm:flex-none">
-            <Plus size={16} />
+          <Button variant="primary" size="sm" onClick={() => navigate('/student/journey/new')} className="flex-1 sm:flex-none py-2.5">
+            <Plus size={14} />
             Start Journey
           </Button>
         </div>
       </div>
 
       {error && (
-        <div className="bg-red-500/10 border border-red-500/25 text-red-400 text-sm p-4 rounded-lg">
+        <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-xs py-3.5 px-4 rounded-xl font-semibold">
           {error}
         </div>
       )}
 
       {/* Active Journey Warning Panel */}
       {data.activeJourney ? (
-        <Card className={`relative overflow-hidden border-2 ${
-          data.activeJourney.status === 'grace_period' ? 'border-amber-500/40 bg-amber-500/5' : 
-          data.activeJourney.status === 'sos' ? 'border-red-500/40 bg-red-500/5' : 'border-blue-500/20'
+        <Card className={`relative overflow-hidden border-2 transition-all duration-300 ${
+          data.activeJourney.status === 'grace_period' ? 'border-amber-500/30 bg-gradient-to-r from-amber-500/5 via-amber-500/[0.02] to-transparent pulsing-glow-warning' : 
+          data.activeJourney.status === 'sos' ? 'border-red-500/30 bg-gradient-to-r from-red-500/5 via-red-500/[0.02] to-transparent pulsing-glow-danger' : 'border-blue-500/20 bg-gradient-to-r from-blue-600/5 to-transparent'
         }`}>
-          <div className="absolute top-0 left-0 w-2 h-full bg-blue-500" style={{
-            backgroundColor: data.activeJourney.status === 'grace_period' ? '#f59e0b' : 
-                            data.activeJourney.status === 'sos' ? '#ef4444' : '#2563eb'
+          {/* Top visual glow bar */}
+          <div className="absolute top-0 left-0 w-full h-[2px]" style={{
+            background: data.activeJourney.status === 'grace_period' ? 'linear-gradient(to right, #f59e0b, transparent)' : 
+                        data.activeJourney.status === 'sos' ? 'linear-gradient(to right, #ef4444, transparent)' : 'linear-gradient(to right, #3b82f6, transparent)'
           }} />
-          <CardHeader className="flex flex-row items-center justify-between border-b border-slate-800/60 pb-3 pl-8">
-            <div>
-              <span className={`px-2 py-0.5 rounded text-xs font-semibold ${getStatusColor(data.activeJourney.status)}`}>
+          
+          <CardHeader className="flex flex-row items-center justify-between border-b border-white/5 pb-4">
+            <div className="flex items-center gap-3">
+              <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest ${getStatusColor(data.activeJourney.status)}`}>
                 {getStatusLabel(data.activeJourney.status)}
               </span>
-              <span className="text-slate-500 text-xs ml-3">Started at {new Date(data.activeJourney.startedAt).toLocaleTimeString()}</span>
+              <span className="text-slate-500 text-[10px] uppercase tracking-wider font-semibold">Started at {new Date(data.activeJourney.startedAt).toLocaleTimeString()}</span>
             </div>
-            <Button variant="outline" size="sm" onClick={() => navigate(`/student/journey/${data.activeJourney._id}`)} className="border-slate-800">
+            <Button variant="outline" size="sm" onClick={() => navigate(`/student/journey/${data.activeJourney._id}`)} className="border-white/10 hover:bg-white/5 text-xs py-1.5 px-3">
               Open Panel
-              <ArrowRight size={14} />
+              <ArrowRight size={12} />
             </Button>
           </CardHeader>
-          <CardContent className="pt-5 pl-8 space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <span className="text-xs uppercase font-semibold text-slate-500 block">Route</span>
-                <span className="text-slate-200 font-medium flex items-center gap-1.5 mt-1 text-sm sm:text-base">
-                  <MapPin size={16} className="text-blue-500 shrink-0" />
+          
+          <CardContent className="pt-6 space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-1">
+                <span className="text-[10px] uppercase tracking-widest font-bold text-slate-550 block">Trip Route</span>
+                <span className="text-slate-200 font-semibold flex items-center gap-2 text-sm sm:text-base">
+                  <MapPin size={15} className="text-blue-500 shrink-0" />
                   {data.activeJourney.startLocation} ➔ {data.activeJourney.destination}
                 </span>
               </div>
-              <div>
-                <span className="text-xs uppercase font-semibold text-slate-500 block">Expected Arrival</span>
-                <span className="text-slate-250 font-medium flex items-center gap-1.5 mt-1 text-sm">
-                  <Clock size={16} className="text-indigo-400" />
+              <div className="space-y-1">
+                <span className="text-[10px] uppercase tracking-widest font-bold text-slate-550 block">Expected Arrival Window</span>
+                <span className="text-slate-350 font-semibold flex items-center gap-2 text-sm">
+                  <Clock size={15} className="text-indigo-400" />
                   {new Date(data.activeJourney.expectedArrivalAt).toLocaleTimeString()}
                 </span>
               </div>
             </div>
 
-            <div className="bg-slate-950/40 p-4 rounded-xl border border-slate-850 flex items-center justify-between gap-4 text-xs sm:text-sm">
-              <div>
-                <span className="text-slate-400">Current status:</span>{' '}
-                <strong className="text-blue-400">{data.activeJourney.lastStatus}</strong>
+            <div className="bg-white/[0.01] p-4 rounded-xl border border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+              <div className="font-semibold">
+                <span className="text-slate-500">Current status log:</span>{' '}
+                <strong className="text-blue-400 uppercase tracking-wide ml-1">{data.activeJourney.lastStatus}</strong>
               </div>
-              <span className="text-slate-500 font-mono text-xs">
-                Last checked in: {new Date(data.activeJourney.lastCheckInAt).toLocaleTimeString()}
+              <span className="text-slate-500 font-mono">
+                Last updated check-in: {new Date(data.activeJourney.lastCheckInAt).toLocaleTimeString()}
               </span>
             </div>
           </CardContent>
         </Card>
       ) : (
-        <Card className="text-center py-12">
-          <CardContent className="space-y-4">
-            <div className="mx-auto bg-slate-900 border border-slate-800 p-4 w-fit rounded-full text-slate-400">
-              <Shield size={36} />
+        <Card className="text-center py-16 border border-white/5 bg-gradient-to-b from-white/5 via-white/[0.01] to-transparent">
+          <CardContent className="space-y-5">
+            <div className="mx-auto bg-white/[0.02] border border-white/5 p-4.5 w-fit rounded-2xl text-slate-400 shadow-sm">
+              <Shield size={32} className="text-slate-500" />
             </div>
-            <CardTitle>No Active Journey</CardTitle>
-            <CardDescription className="max-w-md mx-auto">
-              SafeCheck guarantees safety checks when walking alone. Start a journey to link trusted contacts.
+            <CardTitle className="text-lg">No Active Journey</CardTitle>
+            <CardDescription className="max-w-md mx-auto text-xs text-slate-450 leading-relaxed font-semibold">
+              SafeCheck guarantees fail-safe alerts when traveling. Register trusted contacts and launch a journey before leaving.
             </CardDescription>
-            <div className="pt-2">
+            <div className="pt-3">
               {data.contacts.length === 0 ? (
-                <Button variant="primary" size="md" onClick={() => navigate('/student/contacts')}>
-                  <Users size={16} />
+                <Button variant="primary" size="sm" onClick={() => navigate('/student/contacts')} className="px-5">
+                  <Users size={14} />
                   Add Trusted Contacts First
                 </Button>
               ) : (
-                <Button variant="primary" size="md" onClick={() => navigate('/student/journey/new')}>
-                  <Plus size={16} />
+                <Button variant="primary" size="sm" onClick={() => navigate('/student/journey/new')} className="px-5">
+                  <Plus size={14} />
                   Start SafeCheck Journey
                 </Button>
               )}
@@ -172,27 +174,27 @@ export default function StudentDashboard() {
 
       {/* Grid: Contacts & History */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Trusted Contacts */}
+        {/* Trusted Contacts Card */}
         <div className="lg:col-span-1 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-100">Trusted Contacts</h2>
-            <Link to="/student/contacts" className="text-xs text-blue-450 hover:underline">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-300">Guardians</h2>
+            <Link to="/student/contacts" className="text-xs text-blue-400 hover:text-blue-300 font-semibold hover:underline">
               Manage
             </Link>
           </div>
-          <Card className="divide-y divide-slate-850">
+          <Card className="divide-y divide-white/5 border border-white/5 py-2 px-5">
             {data.contacts.length === 0 ? (
-              <div className="text-center py-6 text-slate-500 text-xs">
-                No contacts added yet. Add contact emails to receive SOS warnings.
+              <div className="text-center py-8 text-slate-550 text-xs font-semibold">
+                No guardians registered. Add email profiles to dispatch automated SOS logs.
               </div>
             ) : (
               data.contacts.map((contact) => (
-                <div key={contact._id} className="py-3 first:pt-0 last:pb-0 flex items-center justify-between text-xs sm:text-sm">
+                <div key={contact._id} className="py-4 flex items-center justify-between text-xs font-medium">
                   <div>
-                    <div className="font-semibold text-slate-200">{contact.name}</div>
-                    <div className="text-slate-450 text-xs mt-0.5">{contact.email}</div>
+                    <div className="font-bold text-slate-200">{contact.name}</div>
+                    <div className="text-slate-500 text-[10px] mt-1 font-mono">{contact.email}</div>
                   </div>
-                  <span className="bg-slate-850 text-slate-400 px-2 py-0.5 rounded text-xxs border border-slate-800">
+                  <span className="bg-white/5 text-slate-400 px-2.5 py-0.5 rounded-lg text-[9px] uppercase tracking-wider font-semibold border border-white/5">
                     {contact.relationship}
                   </span>
                 </div>
@@ -201,54 +203,51 @@ export default function StudentDashboard() {
           </Card>
         </div>
 
-        {/* History & Active Alerts */}
-        <div className="lg:col-span-2 space-y-6">
-          {/* Journey History */}
-          <div className="space-y-4">
-            <h2 className="text-lg font-bold text-slate-100">Recent Journeys</h2>
-            <Card className="overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs sm:text-sm">
-                  <thead>
-                    <tr className="border-b border-slate-850 text-slate-450 uppercase text-xxs font-semibold">
-                      <th className="py-3 px-4">Date</th>
-                      <th className="py-3 px-4">Route</th>
-                      <th className="py-3 px-4">Duration</th>
-                      <th className="py-3 px-4 text-right">Status</th>
+        {/* History */}
+        <div className="lg:col-span-2 space-y-4">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-300">Journey Logs</h2>
+          <Card className="overflow-hidden border border-white/5 p-0">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs font-medium">
+                <thead>
+                  <tr className="border-b border-white/5 bg-white/[0.01] text-slate-500 uppercase text-[9px] tracking-widest font-extrabold">
+                    <th className="py-4.5 px-6">Date</th>
+                    <th className="py-4.5 px-6">Trips Route</th>
+                    <th className="py-4.5 px-6">Duration</th>
+                    <th className="py-4.5 px-6 text-right">Safety Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {data.recentJourneys.length === 0 ? (
+                    <tr>
+                      <td colSpan="4" className="text-center py-10 text-slate-550 text-xs font-semibold">
+                        No logs recorded yet.
+                      </td>
                     </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-850/80">
-                    {data.recentJourneys.length === 0 ? (
-                      <tr>
-                        <td colSpan="4" className="text-center py-6 text-slate-500 text-xs">
-                          No journey history yet.
+                  ) : (
+                    data.recentJourneys.map((journey) => (
+                      <tr key={journey._id} className="text-slate-300 hover:bg-white/[0.01] transition-all">
+                        <td className="py-4 px-6 font-mono text-[10px] text-slate-500">
+                          {new Date(journey.createdAt).toLocaleDateString()}
+                        </td>
+                        <td className="py-4 px-6 font-bold text-slate-200 text-xs">
+                          {journey.startLocation} ➔ {journey.destination}
+                        </td>
+                        <td className="py-4 px-6 text-slate-400">
+                          {journey.expectedDuration} Mins
+                        </td>
+                        <td className="py-4 px-6 text-right">
+                          <span className={`px-2.5 py-0.5 rounded-lg text-[9px] uppercase tracking-wider font-extrabold ${getStatusColor(journey.status)}`}>
+                            {journey.status === 'completed' ? 'Safe' : journey.status === 'sos' ? 'SOS Triggered' : journey.status}
+                          </span>
                         </td>
                       </tr>
-                    ) : (
-                      data.recentJourneys.map((journey) => (
-                        <tr key={journey._id} className="text-slate-300 hover:bg-slate-900/10">
-                          <td className="py-3.5 px-4 font-mono text-xxs text-slate-450">
-                            {new Date(journey.createdAt).toLocaleDateString()}
-                          </td>
-                          <td className="py-3.5 px-4 font-medium text-slate-200">
-                            {journey.startLocation} ➔ {journey.destination}
-                          </td>
-                          <td className="py-3.5 px-4 text-slate-400">
-                            {journey.expectedDuration} mins
-                          </td>
-                          <td className="py-3.5 px-4 text-right">
-                            <span className={`px-2 py-0.5 rounded text-xxs font-semibold ${getStatusColor(journey.status)}`}>
-                              {journey.status === 'completed' ? '✓ Safe' : journey.status === 'sos' ? '🚨 SOS' : journey.status}
-                            </span>
-                          </td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </Card>
-          </div>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </Card>
         </div>
       </div>
     </div>

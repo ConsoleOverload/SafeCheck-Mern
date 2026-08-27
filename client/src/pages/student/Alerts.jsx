@@ -44,49 +44,51 @@ export default function StudentAlerts() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
+    <div className="max-w-4xl mx-auto px-4 py-10 space-y-10 relative bg-grid-pattern min-h-[85vh]">
       {/* Return to Dashboard */}
-      <Link to="/student/dashboard" className="inline-flex items-center gap-1.5 text-xs text-slate-455 hover:text-slate-205 transition-colors mb-2">
-        <ArrowLeft size={14} />
-        Back to Dashboard
-      </Link>
+      <div className="pb-6 border-b border-white/5">
+        <Link to="/student/dashboard" className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-slate-350 transition-colors uppercase tracking-wider">
+          <ArrowLeft size={13} />
+          Back to Hub
+        </Link>
+      </div>
 
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-slate-100">Alert Center</h1>
-        <p className="text-sm text-slate-450 mt-1">Audit log of journey alerts, status warnings, and safety checks.</p>
+        <h1 className="text-2xl sm:text-3.5xl font-extrabold text-white tracking-tight">Alert Center</h1>
+        <p className="text-xs text-slate-400 font-semibold uppercase tracking-wider mt-1.5 font-sans">Audit log of journey alerts, status warnings, and safety checks.</p>
       </div>
 
       {error && (
-        <div className="bg-red-500/10 border border-red-500/25 text-red-400 text-sm p-4 rounded-lg">
+        <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-xs py-3.5 px-4 rounded-xl font-semibold">
           {error}
         </div>
       )}
 
       {/* Alerts list */}
-      <Card className="divide-y divide-slate-850">
+      <Card className="divide-y divide-white/5 border border-white/5 py-2 px-6 bg-transparent">
         {alerts.length === 0 ? (
-          <div className="text-center py-10 text-slate-500 text-sm">
+          <div className="text-center py-12 text-slate-550 text-xs font-semibold">
             No alerts logged for your journeys.
           </div>
         ) : (
           alerts.map((alert) => (
-            <div key={alert._id} className="py-4 first:pt-0 last:pb-0 flex items-start gap-4 text-xs sm:text-sm">
-              <div className="bg-slate-950/60 p-2 rounded-lg border border-slate-850">
+            <div key={alert._id} className="py-5 flex items-start gap-4 text-xs font-semibold">
+              <div className="bg-white/[0.01] p-2.5 rounded-xl border border-white/5 shadow-sm">
                 {getAlertIcon(alert.type)}
               </div>
-              <div className="flex-1 space-y-1">
-                <div className="flex items-center justify-between gap-4">
-                  <span className="font-semibold text-slate-200">{alert.title}</span>
-                  <span className="text-slate-500 font-mono text-xxs shrink-0">
+              <div className="flex-1 space-y-1.5">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                  <span className="font-bold text-slate-200 text-sm leading-snug">{alert.title}</span>
+                  <span className="text-slate-500 font-mono text-[10px]">
                     {new Date(alert.createdAt).toLocaleString()}
                   </span>
                 </div>
-                <p className="text-slate-400 text-xs">{alert.message}</p>
-                <div className="flex items-center gap-2 pt-1">
-                  <span className="text-slate-500 text-xxs">Channel: <strong className="text-slate-450 font-normal uppercase">{alert.channel}</strong></span>
-                  <span className="text-slate-800">•</span>
-                  <span className={`text-xxs font-semibold uppercase ${
-                    alert.status === 'acknowledged' ? 'text-emerald-400' : 'text-slate-450'
+                <p className="text-slate-400 text-xs leading-relaxed font-medium">{alert.message}</p>
+                <div className="flex items-center gap-3 pt-1 text-[10px]">
+                  <span className="text-slate-500 uppercase tracking-wide">Channel: <strong className="text-slate-350 font-bold">{alert.channel}</strong></span>
+                  <span className="text-white/10">•</span>
+                  <span className={`font-extrabold uppercase tracking-widest ${
+                    alert.status === 'acknowledged' ? 'text-emerald-400' : 'text-slate-500'
                   }`}>
                     {alert.status}
                   </span>
