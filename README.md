@@ -179,3 +179,20 @@ This runs the client (Vite on port 5173) and the server (Express on port 5000) c
 4. The server shifts status to **SOS**.
 5. Check the backend console: a fully formatted SOS email warning will be logged containing the student name, route details, and warning reason.
 6. Log in to a separate browser tab with your **Trusted Contact** email, view your Guardian Safety Center, and tap **Acknowledge Alert**.
+
+---
+
+## 11. Security Architecture & Auditing
+
+SafeCheck has been designed with production-ready security practices integrated into both the backend API and frontend communications:
+
+- **Express Security Headers (Helmet):** Configured at the global app layer to secure HTTP response headers against common vulnerabilities (e.g., XSS, clickjacking).
+- **Session Security (HTTP-Only Cookies):** JWTs are stored in cookies with `httpOnly: true` (blocking client-side JS read access), and conditional production flags:
+  - `secure: true` (only served over HTTPS in production).
+  - `sameSite: 'none'` (cross-site request compliance in production) and `sameSite: 'lax'` (development environment isolation).
+- **IDOR Protection (Insecure Direct Object Reference):**
+  - **Student Access Control:** All modification endpoints (`confirmSafety`, `cancelJourney`, `triggerManualSOS`, `addCheckIn`) verify that the active user's ID matches the owner ID of the journey.
+  - **Trusted Contact Access Control:** Dashboard resources and alert acknowledgement endpoints verify that the requesting contact's email matches the registered email on the shared contact collection before exposing/modifying details.
+- **Password Safety:** Automated pre-save hooks on user creation/updates hash passwords using `bcryptjs` with 10 salt rounds. Database queries exclude the password hash field by default.
+- **Request Payload Rate Limiting:** Global rate limiters cap requests per IP to `100 per 15 minutes` to protect endpoints from brute-force and Denial-of-Service (DoS) abuse.
+- **Payload Constraints:** Strict JSON body parser limits of `10kb` prevent memory bloating from malicious large payloads.
