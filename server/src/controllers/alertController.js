@@ -18,8 +18,11 @@ exports.getAlerts = async (req, res, next) => {
         .populate('journey')
         .sort('-createdAt');
     } else if (req.user.role === 'trusted_contact') {
-      // Get alerts where recipientEmail is the contact's email
-      alerts = await Alert.find({ recipientEmail: req.user.email })
+      // Get alerts where recipientEmail is the contact's email (case-insensitive)
+      const userEmail = (req.user.email || '').toLowerCase();
+      alerts = await Alert.find({ 
+        recipientEmail: { $regex: new RegExp(`^${userEmail}$`, 'i') } 
+      })
         .populate('journey')
         .sort('-createdAt');
     } else if (req.user.role === 'admin') {

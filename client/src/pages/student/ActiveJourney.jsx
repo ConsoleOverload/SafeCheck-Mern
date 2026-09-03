@@ -52,6 +52,12 @@ export default function ActiveJourney() {
     return () => clearInterval(pollInterval);
   }, [id]);
 
+  const fetchedExpiryRef = useRef(false);
+
+  useEffect(() => {
+    fetchedExpiryRef.current = false;
+  }, [journey?.status, journey?._id]);
+
   // Timer countdown updater
   useEffect(() => {
     if (!journey) return;
@@ -75,8 +81,10 @@ export default function ActiveJourney() {
       if (diff <= 0) {
         setTimeRemaining('00:00');
         setIsTimerEnded(true);
-        // Force refresh state from server
-        fetchJourney();
+        if (!fetchedExpiryRef.current) {
+          fetchedExpiryRef.current = true;
+          fetchJourney();
+        }
         return;
       }
 

@@ -1,4 +1,5 @@
-require('dotenv').config({ path: '../.env' }); // Load from root directory
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '../.env') }); // Load from root directory
 const connectDB = async () => {
   const c = require('./config/db');
   await c();

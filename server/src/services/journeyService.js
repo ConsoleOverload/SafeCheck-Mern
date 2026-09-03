@@ -40,7 +40,7 @@ exports.createJourney = async (userId, journeyData) => {
   return journey;
 };
 
-exports.getJourneyById = async (userId, userRole, journeyId) => {
+exports.getJourneyById = async (userId, userRole, journeyId, userEmail = '') => {
   const journey = await Journey.findById(journeyId)
     .populate('user', 'name email')
     .populate('sharedContacts');
@@ -55,15 +55,12 @@ exports.getJourneyById = async (userId, userRole, journeyId) => {
   }
 
   if (userRole === 'trusted_contact') {
-    // A contact is authorized if their email is one of the sharedContacts
     const isShared = journey.sharedContacts.some(
-      contact => contact.email.toLowerCase() === req.user.email.toLowerCase()
+      contact => contact.email.toLowerCase() === (userEmail || '').toLowerCase()
     );
-    // Alternatively, check if the contact's ID is in the sharedContacts list
-    // Let's check both ID and email to be robust
-    const isContactShared = journey.sharedContacts.some(
-      contact => contact.student.toString() === journey.user._id.toString() // simplified check below
-    );
+    if (!isShared) {
+      throw new Error('Not authorized to access this journey');
+    }
   }
 
   return journey;
